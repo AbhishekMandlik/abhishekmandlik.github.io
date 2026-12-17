@@ -113,3 +113,19 @@ footer { min-height: 7rem; flex-wrap: wrap; }
 }
 .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: auto; }
 .project-links a + a { color: var(--muted); }
+.credentials { margin-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+.credentials ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.credentials li {
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.credentials span { display: block; margin-top: .3rem; color: var(--muted); }
+@media (max-width: 42rem) { .credentials ul { grid-template-columns: 1fr; } }
