@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Abhishek Mandlik’s applied machine learning and electrical engineering projects.">
+<title>Abhishek Mandlik · Applied Machine Learning</title>
+<link rel="stylesheet" href="style.css">
+<script src="forecast.js" defer></script>
+</head>
+<body>
+<header class="shell">
+  <a class="brand" href="./" aria-label="Abhishek Mandlik home">AM<span>.</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#work">Projects</a>
+    <a href="https://github.com/AbhishekMandlik">GitHub</a>
+  </nav>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Applied ML &amp; electrical engineering</p>
+      <h1>Abhishek<br>Mandlik<span>.</span></h1>
+      <p class="intro">I’m a Senior Associate Data Scientist at Publicis Sapient and an electrical engineering graduate of IIT Gandhinagar. My work spans forecasting, recommendation systems, and language model evaluation.</p>
+      <a class="cta" href="#work">Explore my projects</a>
+    </div>
+    <figure class="lab">
+      <figcaption>
+        <span class="eyebrow">Illustrative experiment</span>
+        <h2>What if demand spikes?</h2>
+      </figcaption>
+      <fieldset>
+        <legend class="sr-only">Demand scenario</legend>
+        <label><input type="radio" name="scenario" value="baseline" checked> Baseline</label>
+        <label><input type="radio" name="scenario" value="spike"> Demand spike</label>
+      </fieldset>
+      <canvas width="840" height="410" role="img" aria-label="Illustrative electricity demand and a simple lagged forecast"></canvas>
+      <div class="legend"><span>Synthetic demand</span><span>Lagged forecast</span></div>
+      <p class="chart-note" aria-live="polite">Both curves follow a regular demand cycle, with a small forecast lag.</p>
+      <noscript><p>Enable JavaScript to try the two forecast scenarios.</p></noscript>
+    </figure>
+  </section>
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Selected projects</h2>
+    <div class="projects">
+      <article>
+        <p class="eyebrow">Time-series forecasting</p>
+        <h3>Demand Observatory</h3>
+        <p>Compare 15-day electricity demand forecasts across five synthetic grids under changing weather and unexpected load shifts.</p>
+        <a href="https://github.com/AbhishekMandlik/demand-observatory">View Demand Observatory</a>
+      </article>
+      <article>
+        <p class="eyebrow">Energy systems</p>
+        <h3>Battery State Estimation Lab</h3>
+        <p>Explore battery state of charge and compare storage dispatch strategies in a simulated microgrid.</p>
+        <a href="https://github.com/AbhishekMandlik/battery-state-estimation-lab">View Battery State Estimation Lab</a>
+      </article>
+      <article>
+        <p class="eyebrow">Bayesian optimization</p>
+        <h3>Polymer Experiment Design</h3>
+        <p>Compare three ways to choose the next molding experiment when you have a limited trial budget.</p>
+        <a href="https://github.com/AbhishekMandlik/polymer-experiment-design">View Polymer Experiment Design</a>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="shell">Abhishek Mandlik <a href="https://github.com/AbhishekMandlik">More on GitHub</a></footer>
+</body>
+</html>
