@@ -111,3 +111,5 @@ footer { min-height: 7rem; flex-wrap: wrap; }
   .hero, .projects, .profile, .skills dl { grid-template-columns: 1fr; }
   .hero { max-width: 38rem; }
 }
+.project-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: auto; }
+.project-links a + a { color: var(--muted); }
