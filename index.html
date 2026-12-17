@@ -12,7 +12,9 @@
 <header class="shell">
   <a class="brand" href="./" aria-label="Abhishek Mandlik home">AM<span>.</span></a>
   <nav aria-label="Main navigation">
+    <a href="#about">About</a>
     <a href="#work">Projects</a>
+    <a href="#skills">Skills</a>
     <a href="https://github.com/AbhishekMandlik">GitHub</a>
   </nav>
 </header>
@@ -41,29 +43,56 @@
     </figure>
   </section>
   <section id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Selected projects</h2>
+    <h2 id="work-title">Selected Streamlit projects</h2>
     <div class="projects">
       <article>
         <p class="eyebrow">Time-series forecasting</p>
         <h3>Demand Observatory</h3>
         <p>Compare 15-day electricity demand forecasts across five synthetic grids under changing weather and unexpected load shifts.</p>
-        <a href="https://github.com/AbhishekMandlik/demand-observatory">View Demand Observatory</a>
+        <a href="https://github.com/AbhishekMandlik/demand-observatory#run-locally">Code and setup</a>
       </article>
       <article>
         <p class="eyebrow">Energy systems</p>
         <h3>Battery State Estimation Lab</h3>
         <p>Explore battery state of charge and compare storage dispatch strategies in a simulated microgrid.</p>
-        <a href="https://github.com/AbhishekMandlik/battery-state-estimation-lab">View Battery State Estimation Lab</a>
+        <a href="https://github.com/AbhishekMandlik/battery-state-estimation-lab#run-locally">Code and setup</a>
       </article>
       <article>
         <p class="eyebrow">Bayesian optimization</p>
         <h3>Polymer Experiment Design</h3>
         <p>Compare three ways to choose the next molding experiment when you have a limited trial budget.</p>
-        <a href="https://github.com/AbhishekMandlik/polymer-experiment-design">View Polymer Experiment Design</a>
+        <a href="https://github.com/AbhishekMandlik/polymer-experiment-design#run-and-reproduce">Code and setup</a>
       </article>
     </div>
   </section>
+  <section class="profile" id="about" aria-labelledby="about-title">
+    <div class="bio">
+      <h2 id="about-title">About me</h2>
+      <p>I’m interested in how models handle uncertainty when data is limited. My projects explore that question through electricity demand forecasting, battery state estimation, and Bayesian experimental design.</p>
+      <p>At Publicis Sapient, I work on forecasting, recommendation systems, and language model evaluation. At JSW Energy, I built state-level models for 15-day electricity demand forecasting. At Everest Carbon, I worked on correcting strain-gauge readings for temperature and humidity.</p>
+    </div>
+    <aside class="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <h3><a href="https://iitgn.ac.in/">IIT Gandhinagar</a></h3>
+      <p>B.Tech. in Electrical Engineering<br>Minor in Computer Science</p>
+      <p>2021–2025 · Dean’s List, first semester</p>
+      <a href="https://ee.iitgn.ac.in/">Electrical Engineering department</a>
+    </aside>
+  </section>
+  <section class="skills" id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Technical skills</h2>
+    <dl>
+      <div><dt>Modeling and analysis</dt><dd>Time-series forecasting, experimental design, scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow, SHAP</dd></div>
+      <div><dt>Programming and hardware</dt><dd>Python, SQL, C, C++, MATLAB, Verilog, STM32, Basys 3 FPGA</dd></div>
+      <div><dt>ML systems and tools</dt><dd>FastAPI, MLflow, DeepEval, Streamlit, Docker, Git, Azure Kubernetes Service</dd></div>
+    </dl>
+  </section>
 </main>
-<footer class="shell">Abhishek Mandlik <a href="https://github.com/AbhishekMandlik">More on GitHub</a></footer>
+<footer class="shell">Abhishek Mandlik
+  <nav aria-label="Social links">
+    <a href="https://github.com/AbhishekMandlik">GitHub</a>
+    <a href="https://linkedin.com/in/abhishek-mandlik-604590224">LinkedIn</a>
+  </nav>
+</footer>
 </body>
 </html>

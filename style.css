@@ -21,6 +21,7 @@ a:hover { text-decoration-thickness: 2px; }
 .shell { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
 header, footer, nav { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 header { min-height: 5rem; }
+header nav { flex-wrap: wrap; justify-content: flex-end; gap: .4rem clamp(.65rem, 2.5vw, 1.25rem); }
 header a { text-decoration: none; }
 header nav a, footer { color: var(--muted); }
 .brand { color: var(--text); font-size: 1.6rem; font-weight: 800; letter-spacing: -.08em; }
@@ -79,9 +80,33 @@ canvas { width: 100%; height: auto; display: block; background: #0b141d; border-
 article { padding: 1.35rem; display: flex; flex-direction: column; }
 article h3 { margin: .7rem 0 0; font-size: 1.5rem; }
 article a { margin-top: auto; }
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  margin-block: clamp(3rem, 8vw, 6rem);
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+.bio p { max-width: 62ch; }
+.bio p, .education p, .skills dd { color: var(--muted); }
+.education {
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+.education h2 { margin: 0; font-size: 1rem; color: var(--muted); }
+.education h3 { font-size: 1.5rem; margin-bottom: .75rem; }
+.skills { padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.skills dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.skills dl div { padding: 1rem 0; border-top: 1px solid var(--line); }
+.skills dt { font-weight: 700; }
+.skills dd { margin: .5rem 0 0; }
 footer { min-height: 7rem; flex-wrap: wrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 50rem) {
-  .hero, .projects { grid-template-columns: 1fr; }
+  .hero, .projects, .profile, .skills dl { grid-template-columns: 1fr; }
   .hero { max-width: 38rem; }
 }
