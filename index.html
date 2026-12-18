@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Abhishek Mandlik · Data Scientist</title>
 <link rel="stylesheet" href="style.css">
+<noscript><style>.forecast-interactive { display: none; }</style></noscript>
 <script src="forecast.js" defer></script>
 </head>
 <body>
@@ -46,6 +47,7 @@
         <span class="eyebrow">Illustrative experiment</span>
         <h2>What if demand spikes?</h2>
       </figcaption>
+      <div class="forecast-interactive">
       <fieldset>
         <legend class="sr-only">Demand scenario</legend>
         <label><input type="radio" name="scenario" value="baseline" checked> Baseline</label>
@@ -54,7 +56,11 @@
       <canvas width="840" height="410" role="img" aria-label="Illustrative electricity demand and a simple lagged forecast"></canvas>
       <div class="legend"><span>Synthetic demand</span><span>Lagged forecast</span></div>
       <p class="chart-note" aria-live="polite">Both curves follow a regular demand cycle, with a small forecast lag.</p>
-      <noscript><p>Enable JavaScript to try the two forecast scenarios.</p></noscript>
+      </div>
+      <noscript>
+        <img class="forecast-fallback" src="forecast-preview.png" alt="Synthetic demand spikes near 18:00 and the lagged forecast peaks later.">
+        <p class="chart-note">In this synthetic scenario, the forecast peaks 75 minutes after the demand spike.</p>
+      </noscript>
     </figure>
   </section>
   <section id="experience" class="experience" aria-labelledby="experience-title">
@@ -84,6 +90,7 @@
   </section>
   <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Selected projects</h2>
+    <p class="section-note">Streamlit demos may need a moment to wake after inactivity. The previews below show what each one does.</p>
     <div class="projects">
       <article>
         <img class="project-image" src="forecast-preview.png" alt="Synthetic electricity demand and lagged forecast curves" loading="lazy">
@@ -117,11 +124,26 @@
         </div>
       </article>
     </div>
+    <h3 class="project-group">Project notes</h3>
+    <div class="case-notes">
+      <details>
+        <summary>Why forecast accuracy and uncertainty need separate stress tests</summary>
+        <p>Demand Observatory evaluates fixed models at rolling forecast origins. Under normal synthetic conditions, the multivariate LSTM averaged 280.51 MW MAE versus 376.91 MW for seasonal naive. SARIMAX’s nominal 95% interval covered 96.89% of normal observations, then fell to 67.89% under an unexpected shock.</p>
+        <p>For a real grid, I’d repeat the comparison with historical forecast-time weather inputs and validate coverage by region and forecast horizon before using an interval in a planning decision.</p>
+        <a href="https://github.com/AbhishekMandlik/demand-observatory/blob/v1.0.0/reports/study.md">Read the technical report</a>
+      </details>
+      <details>
+        <summary>What a small trial budget can tell us about Bayesian optimization</summary>
+        <p>On one synthetic polymer response surface, random sampling had lower median final regret than Bayesian optimization or Latin hypercube sampling after 12 trials. The ten paired runs had overlapping ranges, so the result is specific to the simulator and budget.</p>
+        <p>For real experiments, I’d compare strategies across more response surfaces and noise levels, then define feasible settings and trial costs before asking which method saves experiments.</p>
+        <a href="https://github.com/AbhishekMandlik/polymer-experiment-design#measured-results">Read the benchmark results</a>
+      </details>
+    </div>
     <h3 class="project-group">More projects</h3>
     <ul class="more-projects">
       <li><a href="https://github.com/AbhishekMandlik/decision-trees-from-scratch">Decision Trees from Scratch in Python</a><span>NumPy classification and regression trees</span></li>
       <li><a href="https://github.com/AbhishekMandlik/high-fidelity-image-restoration">High-Fidelity Image Restoration</a><span>Low-rank reconstruction of missing pixels</span></li>
-      <li><a href="https://github.com/AbhishekMandlik/QUANT_Volatality_Prediction">Quant Volatility Prediction</a><span>HackRush stock volatility notebooks</span></li>
+      <li><a href="https://github.com/AbhishekMandlik/quant-volatility-prediction">Quant Volatility Prediction</a><span>HackRush stock volatility notebooks</span></li>
       <li><a href="https://github.com/AbhishekMandlik/Migration_Network_Analysis">Global Migration Network Analysis</a><span>IIT Gandhinagar team study of country-level migration</span></li>
       <li><a href="https://github.com/AbhishekMandlik/Database-project">Club Management System</a><span>Flask and MySQL campus records app</span></li>
     </ul>
@@ -142,9 +164,9 @@
   <section class="skills" id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title">Technical skills</h2>
     <dl>
-      <div><dt>Modeling and analysis</dt><dd>Time-series forecasting, experimental design, scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow, SHAP</dd></div>
-      <div><dt>Programming and hardware</dt><dd>Python, SQL, C, C++, MATLAB, Verilog, STM32, Basys 3 FPGA</dd></div>
-      <div><dt>ML systems and tools</dt><dd>FastAPI, MLflow, DeepEval, Streamlit, Docker, Git, Azure Kubernetes Service</dd></div>
+      <div><dt>Core modeling</dt><dd>Time-series forecasting, rolling backtests, uncertainty evaluation, Python, SQL, scikit-learn, XGBoost</dd></div>
+      <div><dt>ML systems</dt><dd>FastAPI, Docker, MLflow, Streamlit, GitHub Actions, Azure Kubernetes Service</dd></div>
+      <div><dt>Other applied work</dt><dd>LightGBM ranking, DeepEval, PyTorch, Bayesian optimization, signal processing</dd></div>
     </dl>
   </section>
   <section id="credentials" class="credentials" aria-labelledby="credentials-title">
