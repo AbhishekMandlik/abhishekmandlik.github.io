@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Abhishek Mandlik’s applied machine learning and electrical engineering projects.">
-<title>Abhishek Mandlik · Applied Machine Learning</title>
+<meta name="description" content="Abhishek Mandlik builds forecasting models and ML systems. Explore selected projects, professional experience, and CV.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhishekmandlik.github.io/">
+<meta property="og:title" content="Abhishek Mandlik · Data Scientist">
+<meta property="og:description" content="Abhishek Mandlik builds forecasting models and ML systems. Explore selected projects, professional experience, and CV.">
+<meta property="og:image" content="https://abhishekmandlik.github.io/portfolio-preview.png">
+<meta property="og:image:alt" content="Abhishek Mandlik, Data Scientist focused on forecasting and ML systems">
+<meta name="twitter:card" content="summary_large_image">
+<title>Abhishek Mandlik · Data Scientist</title>
 <link rel="stylesheet" href="style.css">
 <script src="forecast.js" defer></script>
 </head>
@@ -12,20 +19,27 @@
 <header class="shell">
   <a class="brand" href="./" aria-label="Abhishek Mandlik home">AM<span>.</span></a>
   <nav aria-label="Main navigation">
-    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
     <a href="#work">Projects</a>
     <a href="#skills">Skills</a>
-    <a href="#credentials">Credentials</a>
-    <a href="https://github.com/AbhishekMandlik">GitHub</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 <main class="shell">
   <section class="hero">
     <div>
-      <p class="eyebrow">Applied ML &amp; electrical engineering</p>
+      <p class="eyebrow">Data Scientist</p>
       <h1>Abhishek<br>Mandlik<span>.</span></h1>
-      <p class="intro">I’m a Senior Associate Data Scientist at Publicis Sapient and an electrical engineering graduate of IIT Gandhinagar. I work on forecasting, recommendation systems, and language model evaluation. Across these projects, I keep coming back to one question: what can a model tell us before we make a decision?</p>
-      <a class="cta" href="#work">Explore my projects</a>
+      <p class="intro"><strong>Time-series forecasting &amp; ML systems</strong><br>I build and evaluate models for demand forecasting, recommendations, and language-model evaluation.</p>
+      <ul class="proof">
+        <li><strong>15 days</strong> Electricity forecast horizon</li>
+        <li><strong>15+</strong> Automated LLM evaluation metrics</li>
+        <li><strong>100</strong> Devices in a sensor calibration workflow</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="cta" href="Abhishek-Mandlik-CV.pdf" download>Download CV</a>
+        <a class="cta secondary" href="#contact">Contact</a>
+      </div>
     </div>
     <figure class="lab">
       <figcaption>
@@ -43,86 +57,84 @@
       <noscript><p>Enable JavaScript to try the two forecast scenarios.</p></noscript>
     </figure>
   </section>
+  <section id="experience" class="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+      <div class="role">
+        <div><h3>Publicis Sapient</h3><p>Senior Associate Data Scientist · Aug 2025–Present</p></div>
+        <ul>
+          <li>Built monthly demand forecasts for 5,200+ product grades across 160+ countries using XGBoost, intermittent-demand benchmarks, and rolling backtests.</li>
+          <li>Built a LightGBM model to rank cross-sell opportunities for 3,500+ customers and evaluated it against a popularity baseline on historical purchases.</li>
+          <li>Automated 15+ language-model evaluation metrics with FastAPI, DeepEval, and MLflow, reducing evaluation turnaround from more than 1.5 days to two hours.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div><h3>Everest Carbon</h3><p>Data Science Intern · Nov–Dec 2024</p></div>
+        <ul>
+          <li>Used multivariate regression to compensate for temperature and humidity in strain-gauge readings and standardized the workflow across 100 devices.</li>
+          <li>Compared corrected readings with control gauges to distinguish shared drift from changes specific to active sensors.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div><h3>JSW Energy</h3><p>Data Science Intern · May–Jun 2024</p></div>
+        <ul>
+          <li>Trained state-level LSTMs for a 15-day electricity demand forecast. The aggregated forecast reached R² ≈ 0.98 versus 0.90 for ARIMA on the same held-out period and horizon.</li>
+          <li>Converted daily PDF load reports into time series and built a CustomTkinter interface for generating state-level forecasts.</li>
+        </ul>
+      </div>
+  </section>
   <section id="work" aria-labelledby="work-title">
     <h2 id="work-title">Selected projects</h2>
-    <h3 class="project-group">Interactive Streamlit studies</h3>
     <div class="projects">
       <article>
+        <img class="project-image" src="forecast-preview.png" alt="Synthetic electricity demand and lagged forecast curves" loading="lazy">
         <p class="eyebrow">Time-series forecasting</p>
-        <h4>Demand Observatory</h4>
-        <p>Which models hold up when electricity demand changes unexpectedly?</p>
-        <p>Inspired by my work on 15-day forecasts at JSW Energy, this independent study uses five synthetic grids to compare fixed models across rolling forecast dates and simulated load changes.</p>
+        <h3>Demand Observatory</h3>
+        <p>280.51 MW MAE for the multivariate LSTM vs. 376.91 MW for seasonal naive across 1,800 synthetic forecasted state-days.</p>
         <div class="project-links">
-          <a href="https://demand-observatory-2mfjmn6sbm2nxum338fyw3.streamlit.app/">Launch demo</a>
-          <a href="https://github.com/AbhishekMandlik/demand-observatory#run-locally">Code and setup</a>
+          <a href="https://demand-observatory-2mfjmn6sbm2nxum338fyw3.streamlit.app/" aria-label="Launch Demand Observatory demo">Launch demo</a>
+          <a href="https://github.com/AbhishekMandlik/demand-observatory" aria-label="Demand Observatory source code">Code</a>
         </div>
       </article>
       <article>
-        <p class="eyebrow">Energy systems</p>
-        <h4>Battery State Estimation Lab</h4>
-        <p>When should a microgrid draw from its battery or the grid?</p>
-        <p>This public demo extends an IIT Gandhinagar team project. It explores state-of-charge estimates and compares health-aware and energy-only dispatch rules in a simulated microgrid.</p>
-        <div class="project-links">
-          <a href="https://quxuhmqepenq3apjezicdk.streamlit.app/">Launch demo</a>
-          <a href="https://github.com/AbhishekMandlik/battery-state-estimation-lab#run-locally">Code and setup</a>
-        </div>
-      </article>
-      <article>
+        <img class="project-image" src="polymer-preview.png" alt="Median final regret by sampling strategy in the synthetic polymer study" loading="lazy">
         <p class="eyebrow">Bayesian optimization</p>
-        <h4>Polymer Experiment Design</h4>
-        <p>Which molding trial should you run when every experiment counts?</p>
-        <p>On a synthetic strength surface, compare Bayesian optimization with random and Latin hypercube sampling under the same trial budget and noise conditions.</p>
+        <h3>Polymer Experiment Design</h3>
+        <p>Random sampling had the lowest median final regret in this 12-trial synthetic comparison. Results overlapped across methods.</p>
         <div class="project-links">
-          <a href="https://polymer-experiment-design-hmmulxsh3vc9tauxrencmu.streamlit.app/">Launch demo</a>
-          <a href="https://github.com/AbhishekMandlik/polymer-experiment-design#run-and-reproduce">Code and setup</a>
+          <a href="https://polymer-experiment-design-hmmulxsh3vc9tauxrencmu.streamlit.app/" aria-label="Launch Polymer Experiment Design demo">Launch demo</a>
+          <a href="https://github.com/AbhishekMandlik/polymer-experiment-design" aria-label="Polymer Experiment Design source code">Code</a>
+        </div>
+      </article>
+      <article>
+        <img class="project-image" src="battery-preview.png" alt="Diagram showing battery state estimates and dispatch inputs" loading="lazy">
+        <p class="eyebrow">Energy systems</p>
+        <h3>Battery State Estimation Lab</h3>
+        <p>Compares two dispatch strategies over hourly synthetic profiles, with separate state-of-charge, power, and grid import outputs.</p>
+        <div class="project-links">
+          <a href="https://quxuhmqepenq3apjezicdk.streamlit.app/" aria-label="Launch Battery State Estimation Lab demo">Launch demo</a>
+          <a href="https://github.com/AbhishekMandlik/battery-state-estimation-lab" aria-label="Battery State Estimation Lab source code">Code</a>
         </div>
       </article>
     </div>
-    <h3 class="project-group">Algorithms and data analysis</h3>
-    <div class="projects">
-      <article>
-        <p class="eyebrow">Machine learning</p>
-        <h4>Decision Trees from Scratch in Python</h4>
-        <p>Train NumPy classification and regression trees with numeric and categorical splits, then compare them with simple baselines.</p>
-        <a href="https://github.com/AbhishekMandlik/decision-trees-from-scratch">Code and demo</a>
-      </article>
-      <article>
-        <p class="eyebrow">Image reconstruction</p>
-        <h4>High-Fidelity Image Restoration</h4>
-        <p>Compare alternating least squares and gradient updates for recovering missing pixels in a synthetic grayscale scene.</p>
-        <a href="https://github.com/AbhishekMandlik/high-fidelity-image-restoration">Code and demo</a>
-      </article>
-      <article>
-        <p class="eyebrow">Quantitative finance</p>
-        <h4>Quant Volatility Prediction</h4>
-        <p>Explore stock volatility estimates and strategy notes from the HackRush quantitative finance challenge.</p>
-        <a href="https://github.com/AbhishekMandlik/QUANT_Volatality_Prediction">Notebooks and notes</a>
-      </article>
-      <article>
-        <p class="eyebrow">Network science</p>
-        <h4>Global Migration Network Analysis</h4>
-        <p>I built country-level graphs for 2005–2010 and 2015–2020 and mapped migration flows with GeoPandas. Our team found that countries with many migration partners tended to connect to countries with fewer partners.</p>
-        <a href="https://github.com/AbhishekMandlik/Migration_Network_Analysis">Analysis and code</a>
-      </article>
-      <article>
-        <p class="eyebrow">Database engineering</p>
-        <h4>Club Management System</h4>
-        <p>I designed the entity–relationship model, translated it into MySQL, and connected it to a Flask application for finding and updating campus club records.</p>
-        <a href="https://github.com/AbhishekMandlik/Database-project">Code and setup</a>
-      </article>
-    </div>
+    <h3 class="project-group">More projects</h3>
+    <ul class="more-projects">
+      <li><a href="https://github.com/AbhishekMandlik/decision-trees-from-scratch">Decision Trees from Scratch in Python</a><span>NumPy classification and regression trees</span></li>
+      <li><a href="https://github.com/AbhishekMandlik/high-fidelity-image-restoration">High-Fidelity Image Restoration</a><span>Low-rank reconstruction of missing pixels</span></li>
+      <li><a href="https://github.com/AbhishekMandlik/QUANT_Volatality_Prediction">Quant Volatility Prediction</a><span>HackRush stock volatility notebooks</span></li>
+      <li><a href="https://github.com/AbhishekMandlik/Migration_Network_Analysis">Global Migration Network Analysis</a><span>IIT Gandhinagar team study of country-level migration</span></li>
+      <li><a href="https://github.com/AbhishekMandlik/Database-project">Club Management System</a><span>Flask and MySQL campus records app</span></li>
+    </ul>
   </section>
   <section class="profile" id="about" aria-labelledby="about-title">
     <div class="bio">
       <h2 id="about-title">About me</h2>
       <p>I’m interested in how models handle uncertainty when data is limited. My projects explore that question through electricity demand forecasting, battery state estimation, and Bayesian experimental design.</p>
-      <p>At Publicis Sapient, I work on forecasting, recommendation systems, and language model evaluation. At JSW Energy, I built state-level models for 15-day electricity demand forecasting. At Everest Carbon, I worked on correcting strain-gauge readings for temperature and humidity.</p>
     </div>
     <aside class="education" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
       <h3><a href="https://iitgn.ac.in/">IIT Gandhinagar</a></h3>
       <p>B.Tech. in Electrical Engineering<br>Minor in Computer Science</p>
-      <p>2021–2025 · Dean’s List, first semester</p>
+      <p>2021–2025 · Dean’s List honoree</p>
       <a href="https://ee.iitgn.ac.in/">Electrical Engineering department</a>
     </aside>
   </section>
@@ -137,15 +149,15 @@
   <section id="credentials" class="credentials" aria-labelledby="credentials-title">
     <h2 id="credentials-title">Training and credentials</h2>
     <ul>
-      <li><strong>Mastering System Design: From Basics to Cracking Interviews</strong><span>Udemy · <time datetime="2026-09-13">Sep 2026</time></span></li>
-      <li><strong>Python Design Patterns Masterclass</strong><span>Udemy · <time datetime="2026-08-19">Aug 2026</time></span></li>
-      <li><strong>Prompt Engineering: How to Talk to the AIs</strong><span>LinkedIn Learning · <time datetime="2025-10-06">Oct 2025</time></span></li>
-      <li><strong>AWS Partner: Accreditation (Technical)</strong><span>AWS Training and Certification · <time datetime="2025-08-28">Aug 2025</time></span></li>
-      <li><strong>AWS Technical Essentials</strong><span>AWS Training and Certification · <time datetime="2025-08-23">Aug 2025</time></span></li>
-      <li><strong>Executive Briefing: Natural Language Processing (NLP)</strong><span>Udemy · <time datetime="2025-08-23">Aug 2025</time></span></li>
-      <li><strong>Data Structures in C++</strong><span>Coding Ninjas · <time datetime="2023-04">Apr 2023</time></span></li>
-      <li><strong>Introduction to C++</strong><span>Coding Ninjas · <time datetime="2023-01">Jan 2023</time></span></li>
+      <li><strong>AWS Partner: Accreditation (Technical)</strong><span>AWS Training and Certification · Aug 2025</span></li>
+      <li><strong>AWS Technical Essentials</strong><span>AWS Training and Certification · Aug 2025</span></li>
     </ul>
+    <p class="other-training">Additional training in system design, Python design patterns, NLP, prompt engineering, and C++ through Udemy, LinkedIn Learning, and Coding Ninjas.</p>
+  </section>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>For Data Scientist opportunities in time-series forecasting and ML systems, message me on LinkedIn.</p>
+    <a class="cta" href="https://linkedin.com/in/abhishek-mandlik-604590224">Contact on LinkedIn</a>
   </section>
 </main>
 <footer class="shell">Abhishek Mandlik
