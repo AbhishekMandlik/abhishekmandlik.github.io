@@ -1,0 +1,47 @@
+:root{color:#172723;background:#f6f8f5;font:16px/1.5 system-ui,sans-serif;--muted:#4d625b;--line:#dbe5dd;--green:#156448;--dark:#103d31}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+button,select,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #24836a;outline-offset:4px}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.bar{min-height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.045em}
+.logo span{display:inline-grid;place-items:center;width:35px;height:35px;margin-right:5px;border-radius:10px;background:#d8eee3;color:var(--dark)}
+.bar>a:last-child{font-size:14px;font-weight:700;color:var(--green)}
+.hero{margin:28px 0 32px;min-height:332px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;overflow:hidden;background:linear-gradient(112deg,#10382d,#175b47);padding:40px clamp(22px,5vw,64px);border-radius:24px;color:white}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;color:#a8efcd;margin:0}
+h1{font-size:clamp(39px,6vw,74px);line-height:.99;letter-spacing:-.067em;margin:14px 0 16px}
+.hero p:not(.eyebrow){color:#e0f4e9;margin:0 0 20px}
+.hero-button{display:inline-flex;gap:12px;padding:11px 15px;border-radius:8px;background:#c8f7d7;color:#113c2c;font-size:14px;font-weight:800}
+.art{position:relative;width:min(90%,350px);margin:auto;filter:drop-shadow(0 24px 25px #071d17a1);transform:rotate(-6deg)}
+.display{border:8px solid #182321;border-radius:15px;aspect-ratio:16/10;background:#182321}
+.screen{height:100%;position:relative;overflow:hidden;border-radius:7px;background:linear-gradient(145deg,#8be1bc,#2d9d78 58%,#165d68)}
+.screen i{position:absolute;width:88%;aspect-ratio:1;border-radius:35%;background:linear-gradient(135deg,#e4f4cc88,#74ffde25);transform:rotate(23deg);top:4%;left:26%}
+.screen i:nth-child(2){top:28%;left:37%}.screen i:nth-child(3){top:48%;left:49%}
+.stem{width:13%;height:43px;background:#293c37;margin:auto}.stand{width:45%;height:9px;border-radius:50%;background:#435651;margin:auto}
+.puck{position:absolute;right:-9%;bottom:0;width:16%;height:22%;border-radius:50% 50% 45% 45%;background:linear-gradient(140deg,#d5eae1,#687b72)}
+h2{font-size:clamp(21px,3vw,29px);letter-spacing:-.035em;margin:0}
+#categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 24px}
+#categories a{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;gap:12px;align-items:center;font-weight:750}
+#categories a[aria-current]{background:#e1f2e8;border-color:#76b79d;color:var(--dark)}
+.icon{display:grid;place-items:center;min-width:34px;height:34px;background:#edf4ef;border-radius:8px;font-size:20px;color:#155c47}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,28px)}
+.section-top{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.section-top p,.note,#count{color:var(--muted);margin:4px 0;font-size:14px}
+.sort{font-size:13px;font-weight:650;white-space:nowrap}
+select{background:white;border:1px solid var(--line);border-radius:8px;padding:6px}
+#budgets{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 12px}
+#budgets a{padding:7px 12px;background:#f3f7f4;border:1px solid var(--line);border-radius:30px;font-size:14px;font-weight:700}
+#budgets a[aria-current]{background:var(--green);border-color:var(--green);color:white}
+.table-scroll{overflow:auto;margin:12px 0}
+table{width:100%;min-width:670px;border-collapse:collapse;text-align:left}
+thead{background:#f0f5f1;color:#395b4e;font-size:13px}
+th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody th{font-weight:750;min-width:155px}
+td{font-size:14px}td:last-child{min-width:185px}
+footer{display:flex;justify-content:space-between;padding:26px 0;color:var(--muted);font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:32px}.art{width:min(65%,270px)}#categories{grid-template-columns:repeat(2,1fr)}.section-top{flex-wrap:wrap}}
+@media(max-width:405px){.wrap{width:calc(100% - 24px)}#categories a{padding:9px;font-size:13px;gap:6px}.hero{padding:24px 18px}}
