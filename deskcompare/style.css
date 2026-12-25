@@ -45,3 +45,18 @@ td{font-size:14px}td:last-child{min-width:185px}
 footer{display:flex;justify-content:space-between;padding:26px 0;color:var(--muted);font-size:13px}
 @media(max-width:720px){.hero{grid-template-columns:1fr;gap:32px}.art{width:min(65%,270px)}#categories{grid-template-columns:repeat(2,1fr)}.section-top{flex-wrap:wrap}}
 @media(max-width:405px){.wrap{width:calc(100% - 24px)}#categories a{padding:9px;font-size:13px;gap:6px}.hero{padding:24px 18px}}
+#categories a strong,#categories a small{display:block}
+#categories a small{font-weight:400;font-size:13px;color:var(--muted);margin-top:3px}
+#categories a>span:last-child{margin-left:auto;align-self:start}
+#categories a:hover{border-color:#76b79d;background:#eff8f2}
+.guide-heading{padding:30px 0 22px;color:var(--muted);font-size:14px}
+.guide-heading a{color:var(--green);text-decoration:underline}
+.guide-heading h1{color:#172723;font-size:clamp(35px,6vw,58px);margin:11px 0}
+.guide-heading p{font-size:16px;margin:0}
+.model-section{margin-top:26px}
+#model-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.model-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.model-card h3{margin:0 0 12px;line-height:1.2}
+.model-card h4{margin:12px 0 2px;font-size:14px;color:var(--green)}
+.model-card p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:650px){#model-details{grid-template-columns:1fr}}

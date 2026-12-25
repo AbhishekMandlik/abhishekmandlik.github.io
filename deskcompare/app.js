@@ -2,8 +2,7 @@
 
 const byId = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const requested = params.get('category');
-const category = Object.hasOwn(catalog, requested) ? requested : 'monitors';
+const category = document.body.dataset.category;
 const group = catalog[category];
 const tier = group.tiers.find((entry) => entry.id === params.get('budget')) ?? group.tiers[0];
 
@@ -33,16 +32,8 @@ function affiliateUrl(name) {
   }
 }
 
-for (const [key, option] of Object.entries(catalog)) {
-  const link = filterLink(byId('categories'), option.label, `?category=${key}#browse`, key === category);
-  const icon = document.createElement('span');
-  icon.className = 'icon';
-  icon.setAttribute('aria-hidden', 'true');
-  icon.textContent = option.icon;
-  link.prepend(icon);
-}
 for (const option of group.tiers) {
-  filterLink(byId('budgets'), option.label, `?category=${category}&budget=${option.id}#browse`, option === tier);
+  filterLink(byId('budgets'), option.label, `?budget=${option.id}`, option === tier);
 }
 byId('category-title').textContent = group.label;
 byId('category-help').textContent = group.description;
@@ -60,10 +51,20 @@ function renderProducts() {
   if (byId('sort').value === 'name') products.sort(([left], [right]) => left.localeCompare(right));
   const table = byId('rows');
   table.replaceChildren();
+  const details = byId('model-details');
+  details.replaceChildren();
   for (const [name, ...specs] of products) {
     const row = node('tr', '', table);
     node('th', name, row).scope = 'row';
     for (const spec of specs) node('td', spec, row);
+    const card = node('article', '', details);
+    card.className = 'model-card';
+    node('h3', name, card);
+    const [fit, tradeoff] = modelDetails[name];
+    node('h4', 'Where it fits', card);
+    node('p', fit, card);
+    node('h4', 'Trade-offs to check', card);
+    node('p', tradeoff, card);
     if (hasRetailer) {
       const purchase = node('td', '', row);
       const url = affiliateUrl(name);

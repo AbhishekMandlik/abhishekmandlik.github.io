@@ -77,6 +77,14 @@ const catalog = {
         ['JBL Tune 770NC', 'Over-ear', 'Adaptive ANC', 'Up to 70 hrs with ANC off', 'Check earcup fit and laptop-to-phone switching.'],
         ['Sony WH-CH720N', 'Over-ear', 'ANC', 'Up to 50 hrs with ANC off', 'Check ANC battery life and comfort for your intended use.'],
       ]},
+      {id: '10000-20000', label: '₹10,000–₹20,000', products: [
+        ['Sennheiser Accentum Wireless', 'Over-ear', 'Hybrid ANC', 'Up to 50 hrs claimed', 'Battery-focused wireless option. Check wired connection requirements.'],
+        ['JBL Live 770NC', 'Over-ear', 'Adaptive ANC', 'Up to 65 hrs with ANC off', 'Includes a detachable audio cable. Compare battery using the same ANC setting.'],
+      ]},
+      {id: '20000-plus', label: '₹20,000 and above', products: [
+        ['Sony WH-1000XM5', 'Over-ear', 'Adaptive ANC', 'Up to 30 hrs with ANC on', 'Multipoint and 3.5 mm input. The cups swivel flat for storage.'],
+        ['Bose QuietComfort Ultra (2nd Gen)', 'Over-ear', 'Adjustable ANC', 'Up to 30 hrs with ANC on', 'USB-C audio and folding hinges. Immersive Audio reduces runtime.'],
+      ]},
     ],
   },
 };

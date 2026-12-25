@@ -6,8 +6,7 @@
 <title>DeskCompare — Desk gear comparisons for India</title>
 <meta name="description" content="Compare monitors, USB-C hubs, webcams and headphones by budget and the features that matter to your setup.">
 <link rel="stylesheet" href="./style.css">
-<script src="./catalog.js" defer></script>
-<script src="./app.js" defer></script>
+<script src="./redirect.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar"><a class="logo" href="./"><span aria-hidden="true">▥</span> DeskCompare</a><a href="#browse">Browse gear <span aria-hidden="true">↗</span></a></div></header>
@@ -17,14 +16,7 @@
 <div class="art" aria-hidden="true"><div class="display"><div class="screen"><i></i><i></i><i></i></div></div><div class="stem"></div><div class="stand"></div><div class="puck"></div></div>
 </section>
 <section id="browse" aria-labelledby="browse-heading">
-<h2 id="browse-heading">Browse by category</h2><nav id="categories" aria-label="Product categories"></nav>
-<section class="panel" aria-labelledby="category-title">
-<div class="section-top"><div><h2 id="category-title"></h2><p id="category-help"></p></div><label class="sort">Sort by <select id="sort"><option value="editorial">Guide order</option><option value="name">Model name</option></select></label></div>
-<nav id="budgets" aria-label="Budget ranges"></nav>
-<p id="count" role="status"></p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Product comparison"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
-<p class="note">Budget tiers are editorial shortlists. Prices and stock can change. Flipkart buying links are pending.</p>
-</section>
+<h2 id="browse-heading">Browse by category</h2><nav id="categories" aria-label="Product categories"><a href="./monitor/"><span class="icon" aria-hidden="true">▣</span><span><strong>Monitors</strong><small>Compare screen sizes, panels, and ports for your desk.</small></span><span aria-hidden="true">↗</span></a><a href="./hub/"><span class="icon" aria-hidden="true">⎓</span><span><strong>USB-C hubs &amp; docks</strong><small>Compare display outputs, charging, and accessory ports.</small></span><span aria-hidden="true">↗</span></a><a href="./webcam/"><span class="icon" aria-hidden="true">◉</span><span><strong>Webcams</strong><small>Compare framing, focus, and video call features.</small></span><span aria-hidden="true">↗</span></a><a href="./headphones/"><span class="icon" aria-hidden="true">Ω</span><span><strong>Headphones</strong><small>Compare fit, noise cancellation, and battery life.</small></span><span aria-hidden="true">↗</span></a></nav>
 </section>
 </main>
 <footer class="wrap"><span>DeskCompare</span><span>India · INR</span></footer>
