@@ -32,13 +32,24 @@ function affiliateUrl(name) {
   }
 }
 
-for (const option of group.tiers) {
-  filterLink(byId('budgets'), option.label, `?budget=${option.id}`, option === tier);
+const useOptions = preferences[category];
+const preference = byId('preference');
+for (const label of Object.keys(useOptions)) node('option', label, preference).value = label;
+const selectedUse = params.get('use');
+if (Object.hasOwn(useOptions, selectedUse)) preference.value = selectedUse;
+
+function budgetQuery(budget) {
+  const query = new URLSearchParams({budget});
+  if (preference.value) query.set('use', preference.value);
+  return '?' + query;
 }
+
+const budgetLinks = group.tiers.map((option) =>
+  filterLink(byId('budgets'), option.label, budgetQuery(option.id), option === tier)
+);
 byId('category-title').textContent = group.label;
 byId('category-help').textContent = group.description;
 document.title = `${group.label} ${tier.label} in India · DeskCompare`;
-byId('count').textContent = `${tier.products.length} models · ${tier.label}`;
 
 const hasRetailer = tier.products.some(([name]) => affiliateUrl(name));
 const header = node('tr', '', byId('head'));
@@ -47,7 +58,13 @@ for (const heading of ['Model', ...group.columns, ...(hasRetailer ? ['Where to b
 }
 
 function renderProducts() {
-  const products = [...tier.products];
+  const matches = useOptions[preference.value];
+  const products = tier.products.filter(([name]) => !matches || matches.includes(name));
+  byId('count').textContent = products.length
+    ? `${products.length} ${products.length === 1 ? 'model' : 'models'} · ${tier.label}`
+    : 'No matches in this budget. Try a different budget or choose Any use.';
+  document.querySelector('.table-scroll').hidden = !products.length;
+  document.querySelector('.model-section').hidden = !products.length;
   if (byId('sort').value === 'name') products.sort(([left], [right]) => left.localeCompare(right));
   const table = byId('rows');
   table.replaceChildren();
@@ -76,6 +93,11 @@ function renderProducts() {
     }
   }
 }
+preference.addEventListener('change', () => {
+  history.replaceState(null, '', budgetQuery(tier.id));
+  budgetLinks.forEach((link, index) => { link.href = budgetQuery(group.tiers[index].id); });
+  renderProducts();
+});
 byId('sort').addEventListener('change', renderProducts);
 renderProducts();
 if (hasRetailer) document.querySelector('.note').textContent =
