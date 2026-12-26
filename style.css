@@ -166,3 +166,20 @@ article h3 { margin: .65rem 0 0; font-size: 1.45rem; }
 .case-notes details { border-top: 1px solid var(--line); padding: .85rem .15rem; }
 .case-notes summary { cursor: pointer; font-weight: 650; }
 .case-notes details p { max-width: 75ch; }
+
+.project-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-apps article {
+  border-top: 2px solid var(--accent);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  background: linear-gradient(145deg, #173036, var(--panel) 58%);
+}
+.project-apps article:nth-child(2) {
+  border-top-color: var(--forecast);
+  background: linear-gradient(145deg, #25283d, var(--panel) 58%);
+}
+.project-apps article:nth-child(2) .eyebrow { color: var(--forecast); }
+.project-apps .project-links { padding-top: .5rem; }
+
+@media (max-width: 50rem) {
+  .project-apps { grid-template-columns: 1fr; }
+}
