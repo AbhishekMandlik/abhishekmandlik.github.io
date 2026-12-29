@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Finance Local is a personal finance project combining Qwen on Apple silicon with calculators for SIPs and bonds and research from stock snapshots.">
+<title>Finance Local · Abhishek Mandlik</title>
+<style>
+:root{color-scheme:light;--ink:#172e28;--muted:#4d625a;--paper:#f5f5ed;--line:#cdd8ce;--accent:#245a48}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.wrap{width:min(1040px,calc(100% - 38px));margin:auto}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);font-size:.9rem}.hero{padding:clamp(3rem,8vw,7rem) 0 3rem;display:grid;grid-template-columns:1.55fr 1fr;align-items:end;gap:2rem}.hero h1{font:clamp(3.8rem,10vw,7.5rem)/.92 Georgia,serif;letter-spacing:-.065em;margin:0}.hero p{margin:0;color:var(--muted);font-size:1.1rem}.hero .button{display:inline-block;margin-top:1rem;background:var(--ink);color:white;border-radius:6px;padding:.55rem .9rem;text-decoration:none}
+h2{font:clamp(1.85rem,4vw,3rem)/1.1 Georgia,serif;margin:0 0 .6rem}p{margin:0 0 1rem}.step{padding:2.25rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:1.8rem;align-items:center}.step p{color:var(--muted);max-width:37ch}.step figure{margin:0}.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#eaf0e9}.step figcaption{font-size:.86rem;color:var(--muted);margin-top:.55rem}.run{border-top:1px solid var(--line);padding:2.2rem 0 3rem}.run p{max-width:68ch}.run a{font-weight:600}
+@media(max-width:700px){.hero,.step{grid-template-columns:1fr;gap:1.2rem}.hero{padding-top:3rem}.step{padding:1.6rem 0}.step p{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Site"><a href="../">← Portfolio</a><a href="https://github.com/AbhishekMandlik/finance-local">Source code</a></nav>
+<main>
+<header class="hero"><h1>Finance<br>Local</h1><div><p>A personal finance assistant that runs Qwen on an Apple Silicon Mac. Ask a question in plain English, calculate an investment scenario, or review a stock snapshot.</p><a class="button" href="#how-it-works">See how it works</a></div></header>
+<div id="how-it-works">
+<section class="step"><div><h2>Ask and calculate</h2><p>Qwen can answer directly or request the SIP calculator. The app verifies the inputs and shows the exact tool result with its assumptions. When multiple amounts could be the contribution, the app asks which one to use.</p></div>
+<figure><img src="sip.png" alt="Finance Local SIP result for monthly contributions of 4,000 rupees" width="1082" height="347"><figcaption>A local SIP projection showing contributions, projected value and gain.</figcaption></figure></section>
+<section class="step"><div><h2>Research a stock</h2><p>Enter a snapshot and review valuation, returns on capital, margins, growth, cash flow, debt and ownership. The tool flags inconsistencies and lists what to verify in the filings.</p></div>
+<figure><img src="stock.png" alt="Finance Local stock research findings for a sample company snapshot" width="1082" height="680" loading="lazy"><figcaption>The sample’s price and EPS imply a different P/E than the reported figure.</figcaption></figure></section>
+<section class="step"><div><h2>Compare bond yields</h2><p>Use the market price, face value, coupon and time to maturity to compare current yield with yield to maturity. The result shows the assumptions used to value the remaining payments.</p></div>
+<figure><img src="bond.png" alt="Finance Local bond yield calculator with current yield and yield to maturity" width="1082" height="387" loading="lazy"><figcaption>A fixed-rate bond example using illustrative inputs.</figcaption></figure></section>
+</div>
+<section class="run"><h2>Run it locally</h2><p>The walkthrough shows the local app. To try the tools and Qwen chat, follow the setup instructions for Python and MLX on Apple silicon. The stock examples use supplied figures. Finance Local has no live market feed.</p><a href="https://github.com/AbhishekMandlik/finance-local#readme">Setup and source code ↗</a></section>
+</main></div>
+</body>
+</html>
