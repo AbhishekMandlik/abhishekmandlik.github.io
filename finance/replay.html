@@ -7,14 +7,14 @@
 <meta name="description" content="Replay a fictional mutual fund portfolio and see exactly what changes if you skip a redemption.">
 <style>
 :root{color-scheme:light;--paper:#f6f5ef;--ink:#18342d;--muted:#4b6159;--line:#d7e0d5;--green:#176b50;--teal:#006f74;--ochre:#95621a}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:72rem;padding:1.1rem clamp(1rem,4vw,3rem) 4rem;margin:auto}a{color:var(--green);text-underline-offset:.22em}nav{display:flex;justify-content:space-between;gap:1rem}header{padding:2.75rem 0 1.4rem;max-width:49rem}h1{font:clamp(3rem,8vw,6.4rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.15em 0 .22em}h2,h3,p{margin:0 0 .6rem}header p,.hint{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,3vw,1.65rem);box-shadow:0 8px 24px #18342d08}.toolbar,.legend,.scrub{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:.55rem}.toolbar h2{margin:0;font-size:1.2rem}.legend{font-size:.9rem;color:var(--muted)}.key{display:inline-block;width:1.5rem;border-top:3px solid var(--green);vertical-align:middle;margin-right:.35rem}.key.branch{border-color:var(--teal);border-top-style:dashed}.key.contributions{border-color:var(--ochre);border-top-style:dotted}canvas{width:100%;height:clamp(230px,42vw,365px);display:block;cursor:crosshair;margin-top:.4rem}.scrub{display:grid;grid-template-columns:auto 1fr minmax(7rem,auto);margin:.6rem 0 .8rem}input[type=range]{width:100%;accent-color:var(--green);margin:0}.date{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}.events{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.9rem}button{font:inherit;color:inherit;background:#f4f8f2;border:1px solid var(--line);border-radius:.45rem;padding:.35rem .65rem;cursor:pointer}button:hover,button[aria-current=true]{border-color:var(--green);background:#e4f1e8}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}.switch{display:flex;align-items:center;gap:.45rem;font-weight:600}.switch input{accent-color:var(--teal);width:1.2rem;height:1.2rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:1rem 0}.metrics details{background:#f7faf6;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .85rem}.metrics details[open]{grid-row:span 2}.metrics summary{cursor:pointer}.amount{display:block;font:1.8rem Georgia,serif;margin-top:.2rem;font-variant-numeric:tabular-nums}.metrics p{margin:.65rem 0 0;font-size:.9rem}.math{font-variant-numeric:tabular-nums}.hint{font-size:.87rem}.period{margin:1.25rem 0;border-top:1px solid var(--line);padding-top:1rem}.period-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem 1.25rem}.period-controls label{font-weight:600}.period-controls output{display:block;font-size:.88rem;color:var(--muted)}.period dl{display:grid;grid-template-columns:1fr auto;max-width:30rem;margin:.8rem 0;font-variant-numeric:tabular-nums}.period dt,.period dd{border-bottom:1px solid var(--line);padding:.3rem 0;margin:0}.period dd{text-align:right}.period dt:last-of-type,.period dd:last-of-type{font-weight:700}.period details{margin-top:.6rem}canvas{touch-action:pan-y}.footer{margin-top:1rem}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:72rem;padding:1.1rem clamp(1rem,4vw,3rem) 4rem;margin:auto}a{color:var(--green);text-underline-offset:.22em}nav{display:flex;justify-content:space-between;gap:1rem}header{padding:2.75rem 0 1.4rem;max-width:49rem}h1{font:clamp(3rem,8vw,6.4rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.15em 0 .22em}h2,h3,p{margin:0 0 .6rem}header p,.hint{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,3vw,1.65rem);box-shadow:0 8px 24px #18342d08}.toolbar,.legend,.scrub{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:.55rem}.toolbar h2{margin:0;font-size:1.2rem}.legend{font-size:.9rem;color:var(--muted)}.key{display:inline-block;width:1.5rem;border-top:3px solid var(--green);vertical-align:middle;margin-right:.35rem}.key.branch{border-color:var(--teal);border-top-style:dashed}.key.contributions{border-color:var(--ochre);border-top-style:dotted}canvas{width:100%;height:clamp(230px,42vw,365px);display:block;cursor:crosshair;margin-top:.4rem}.scrub{display:grid;grid-template-columns:auto 1fr minmax(7rem,auto);margin:.6rem 0 .8rem}input[type=range]{width:100%;accent-color:var(--green);margin:0}.date{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}.events{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.9rem}button{font:inherit;color:inherit;background:#f4f8f2;border:1px solid var(--line);border-radius:.45rem;padding:.35rem .65rem;cursor:pointer}button:hover,button[aria-current=true]{border-color:var(--green);background:#e4f1e8}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}.switch{display:flex;align-items:center;gap:.45rem;font-weight:600}.switch input{accent-color:var(--teal);width:1.2rem;height:1.2rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:1rem 0}.metrics details{background:#f7faf6;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .85rem}.metrics details[open]{grid-row:span 2}.metrics summary{cursor:pointer}.amount{display:block;font:1.8rem Georgia,serif;margin-top:.2rem;font-variant-numeric:tabular-nums}.metrics p{margin:.65rem 0 0;font-size:.9rem}.math{font-variant-numeric:tabular-nums}.hint{font-size:.87rem}.period{margin:1.25rem 0;border-top:1px solid var(--line);padding-top:1rem}.period-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem 1.25rem}.period-controls label{font-weight:600}.period-controls output{display:block;font-size:.88rem;color:var(--muted)}.period dl{display:grid;grid-template-columns:1fr auto;max-width:30rem;margin:.8rem 0;font-variant-numeric:tabular-nums}.period dt,.period dd{border-bottom:1px solid var(--line);padding:.3rem 0;margin:0}.period dd{text-align:right}.period dt:last-of-type,.period dd:last-of-type{font-weight:700}.period details{margin-top:.6rem}canvas{touch-action:pan-y}.waterfall{margin:1.25rem 0}.waterfall details{border:1px solid var(--line);border-radius:.5rem;padding:.55rem .75rem;background:#fbfcf9}.waterfall summary{cursor:pointer}.waterfall .step-label{display:inline-flex;justify-content:space-between;gap:.75rem;width:calc(100% - 1.25rem);font-variant-numeric:tabular-nums}.waterfall .track{display:block;position:relative;height:.53rem;background:#edf2eb;border-radius:.25rem;margin:.38rem 0 .15rem;overflow:hidden}.waterfall .bar{position:absolute;height:100%;border-radius:.25rem;background:var(--green);min-width:2px}.waterfall .negative{background:var(--ochre)}.waterfall .total{background:var(--teal)}.waterfall details p{margin:.55rem 0 0}.waterfall ul{padding-left:1.2rem}.footer{margin-top:1rem}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
 @media(max-width:520px){header{padding-top:2rem}.scrub{grid-template-columns:auto 1fr}.date{grid-column:2}.metrics{grid-template-columns:1fr 1fr}.amount{font-size:1.45rem}}
 </style>
 </head>
 <body>
 <main>
 <nav aria-label="Finance Local"><a href="./">← Finance Local</a><a href="demo.html">Statement demo</a></nav>
-<header><h1>Portfolio Replay</h1><p>What if you’d skipped a redemption? Scrub through a fictional fund’s history and see where the two paths diverge.</p></header>
+<header><h1>Portfolio Replay</h1><p>What if you’d skipped a redemption? Scrub through a fictional two-fund portfolio and see where the two paths diverge.</p></header>
 <section class="card" aria-labelledby="chart-heading">
 <div class="toolbar"><h2 id="chart-heading">Replay the year</h2><label class="switch"><input type="checkbox" id="branch" checked> Show skip-redemption branch</label></div>
 <div class="legend"><span><i class="key"></i>Original holdings</span><span id="branch-key"><i class="key branch"></i>Holdings if you skipped</span><span><i class="key contributions"></i>Cash contributed</span></div>
@@ -42,7 +42,12 @@
 <dt>Market movement</dt><dd id="period-market"></dd>
 <dt>Change in original holdings value</dt><dd id="period-change"></dd>
 </dl>
-<details><summary>See the arithmetic</summary><p class="math" id="period-math"></p><p id="period-switch-note" class="hint">This fictional replay has no switches. Matched internal switch legs cancel at portfolio level. Any difference between the legs belongs on the separate switch line.</p></details>
+<section class="waterfall" aria-labelledby="waterfall-heading">
+<h3 id="waterfall-heading">Fund-by-fund waterfall</h3>
+<p class="hint">Follow the original portfolio from opening to closing value. Open any bar to see the NAVs and transactions behind it.</p>
+<div id="waterfall-steps"></div>
+</section>
+<details><summary>See the arithmetic</summary><p class="math" id="period-math"></p><p id="period-switch-note" class="hint">The fictional switch moves cash between funds. Its two legs cancel at portfolio level and appear separately in each fund’s calculation.</p></details>
 </section>
 <p class="hint">All dates, NAVs and transactions are fictional. The cash comparison assumes the original redemption proceeds were held as cash without interest. Taxes and fees are excluded.</p>
 </section>
@@ -50,34 +55,47 @@
 </main>
 <script>
 'use strict';
+const funds = {
+  equity:{name:'Example Equity',nav:[[0,100],[34,106],[73,108],[106,116],[151,124],[190,118],[231,133],[276,128],[320,148],[364,159]]},
+  bond:{name:'Example Bond',nav:[[0,100],[34,101],[106,103],[151,104],[231,106.4],[276,102],[320,98],[364,94]]}
+};
 const events = [
-  {day:0,units:200,label:'Buy 200 units'},
-  {day:73,units:50,label:'Buy 50 units'},
-  {day:151,units:-25,label:'Redeem 25 units'}
+  {day:0,fund:'equity',units:200,type:'Purchase',label:'Buy equity'},
+  {day:34,fund:'bond',units:100,type:'Purchase',label:'Buy bond'},
+  {day:73,fund:'equity',units:50,type:'Purchase',label:'Add equity'},
+  {day:151,fund:'equity',units:-25,type:'Redemption',label:'Redeem equity'},
+  {day:231,fund:'equity',units:-20,type:'Switch out',label:'Switch equity → bond'},
+  {day:231,fund:'bond',units:25,type:'Switch in',label:'Switch equity → bond'}
 ];
-// A multi-fund replay can supply paired gross switch values in paise.
-const switches = [];
-const navAnchors = [[0,100],[34,106],[73,108],[106,116],[151,124],[190,118],[231,133],[276,128],[320,148],[364,159]];
 const dayMs = 86400000;
 const start = Date.UTC(2025,0,1);
 const usdless = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'});
 const dateFormat = new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const fmt = paise => usdless.format(paise/100);
 const dayLabel = day => dateFormat.format(start + day*dayMs);
-function navAt(day) {
+function navAt(fund,day) {
+  const navAnchors=funds[fund].nav;
   const index = Math.max(1,navAnchors.findIndex(([anchor])=>anchor>=day));
   const [left,low]=navAnchors[index-1], [right,high]=navAnchors[index];
   return Math.round(100*(low+(high-low)*(day-left)/(right-left)));
 }
+function fundPosition(fund,day,skip=false) {
+  const transactions=events.filter(event=>event.fund===fund && event.day<=day &&
+    !(skip && event.type==='Redemption'));
+  const units=transactions.reduce((sum,event)=>sum+event.units,0);
+  const nav=navAt(fund,day);
+  return {units,nav,value:units*nav,transactions};
+}
+function transactionValue(event) {
+  return event.units*navAt(event.fund,event.day);
+}
 function snapshot(day, skip) {
-  let units=0, contributions=0, withdrawn=0;
-  for (const event of events) {
-    if (event.day>day || (skip && event.units<0)) continue;
-    units+=event.units;
-    if (event.units>0) contributions+=event.units*navAt(event.day);
-    else withdrawn-=event.units*navAt(event.day);
-  }
-  return {units,contributions,withdrawn,value:units*navAt(day)};
+  const positions=Object.keys(funds).map(fund=>fundPosition(fund,day,skip));
+  const rows=positions.flatMap(position=>position.transactions);
+  const totalFor=type=>rows.filter(event=>event.type===type)
+    .reduce((sum,event)=>sum+transactionValue(event),0);
+  return {positions,contributions:totalFor('Purchase'),withdrawn:-totalFor('Redemption'),
+          value:positions.reduce((sum,position)=>sum+position.value,0)};
 }
 const history = Array.from({length:365},(_,day)=>[snapshot(day,false),snapshot(day,true)]);
 const byId = id=>document.getElementById(id);
@@ -85,16 +103,93 @@ const slider=byId('day'), branch=byId('branch'), canvas=byId('chart'), play=byId
 const ctx=canvas.getContext('2d');
 const periodStart=byId('period-start'), periodEnd=byId('period-end');
 const signed = value => value > 0 ? '+'+fmt(value) : fmt(value);
-function periodBreakdown(startDay,endDay,switchRows=switches) {
-  const opening=history[startDay][0], closing=history[endDay][0];
-  const purchases=closing.contributions-opening.contributions;
-  const redemptions=closing.withdrawn-opening.withdrawn;
-  const switchDifference=switchRows
-    .filter(row=>row.day>startDay && row.day<=endDay)
-    .reduce((total,row)=>total+row.inPaise-row.outPaise,0);
-  const change=closing.value-opening.value;
-  return {opening:opening.value,closing:closing.value,purchases,redemptions,switchDifference,change,
-          market:change-purchases+redemptions-switchDifference};
+function periodBreakdown(startDay,endDay) {
+  const rows=events.filter(event=>event.day>startDay && event.day<=endDay);
+  const fundRows=Object.entries(funds).map(([fund,{name}])=>{
+    const opening=fundPosition(fund,startDay), closing=fundPosition(fund,endDay);
+    const transactions=rows.filter(event=>event.fund===fund);
+    const flows=transactions.reduce((sum,event)=>sum+transactionValue(event),0);
+    return {name,opening,closing,transactions,flows,market:closing.value-opening.value-flows};
+  });
+  const opening=history[startDay][0].value, closing=history[endDay][0].value;
+  const totalFor=type=>rows.filter(event=>event.type===type)
+    .reduce((sum,event)=>sum+transactionValue(event),0);
+  return {opening,closing,rows,fundRows,purchases:totalFor('Purchase'),redemptions:-totalFor('Redemption'),
+          switchDifference:totalFor('Switch out')+totalFor('Switch in'),change:closing-opening,
+          market:fundRows.reduce((sum,fund)=>sum+fund.market,0)};
+}
+function element(tag,text, className) {
+  const node=document.createElement(tag);
+  if (text!==undefined) node.textContent=text;
+  if (className) node.className=className;
+  return node;
+}
+function valuationLine(name,position,day) {
+  return name+' · '+dayLabel(day)+': '+position.units+' units × '+fmt(position.nav)+' NAV = '+fmt(position.value)+'.';
+}
+function addTransactions(parent,rows) {
+  if (!rows.length) {
+    parent.append(element('p','No transactions in this period.', 'hint'));
+    return;
+  }
+  const list=element('ul');
+  for (const row of rows) {
+    const nav=navAt(row.fund,row.day);
+    list.append(element('li',dayLabel(row.day)+' · '+funds[row.fund].name+' · '+row.type+' · '+
+      row.units+' units × '+fmt(nav)+' NAV = '+signed(transactionValue(row))));
+  }
+  parent.append(list);
+}
+function renderWaterfall(result,startDay,endDay) {
+  const root=byId('waterfall-steps');
+  const open=new Set(Array.from(root.querySelectorAll('details[open]'),node=>node.dataset.key));
+  let running=0;
+  const steps=[];
+  function add(key,label,value,details,total=false) {
+    const before=total?0:running;
+    running=total?value:running+value;
+    steps.push({key,label,value,before,after:running,details,total});
+  }
+  const cashRows=types=>result.rows.filter(row=>types.includes(row.type));
+  add('opening','Opening portfolio value',result.opening,parent=>{
+    for (const fund of result.fundRows) parent.append(element('p',valuationLine(fund.name,fund.opening,startDay)));
+  },true);
+  add('purchases','Purchases',result.purchases,parent=>addTransactions(parent,cashRows(['Purchase'])));
+  add('redemptions','Redemptions',-result.redemptions,parent=>addTransactions(parent,cashRows(['Redemption'])));
+  add('switches','Net switches',result.switchDifference,parent=>addTransactions(parent,cashRows(['Switch out','Switch in'])));
+  for (const [index,fund] of result.fundRows.entries()) {
+    add('fund-'+index,fund.name+' · market movement',fund.market,parent=>{
+      parent.append(element('p',valuationLine(fund.name,fund.opening,startDay)));
+      parent.append(element('p',valuationLine(fund.name,fund.closing,endDay)));
+      parent.append(element('p',fmt(fund.closing.value)+' closing − '+fmt(fund.opening.value)+' opening − ('+
+        signed(fund.flows)+') signed transactions = '+signed(fund.market)+' market movement.'));
+      addTransactions(parent,fund.transactions);
+    });
+  }
+  add('closing','Closing portfolio value',result.closing,parent=>{
+    for (const fund of result.fundRows) parent.append(element('p',valuationLine(fund.name,fund.closing,endDay)));
+  },true);
+  const levels=steps.flatMap(step=>[step.before,step.after]);
+  const min=Math.min(0,...levels), span=Math.max(1,Math.max(...levels)-min);
+  root.replaceChildren();
+  for (const step of steps) {
+    const details=element('details');
+    details.dataset.key=step.key;
+    details.open=open.has(step.key);
+    const summary=element('summary');
+    const label=element('span',undefined,'step-label');
+    label.append(element('span',step.label),element('strong',step.total?fmt(step.value):signed(step.value)));
+    const track=element('span',undefined,'track');
+    track.setAttribute('aria-hidden','true');
+    const bar=element('span',undefined,'bar'+(step.total?' total':step.value<0?' negative':''));
+    bar.style.left=(Math.min(step.before,step.after)-min)*100/span+'%';
+    bar.style.width=Math.abs(step.after-step.before)*100/span+'%';
+    if (step.value!==0) track.append(bar);
+    summary.append(label,track);
+    details.append(summary);
+    step.details(details);
+    root.append(details);
+  }
 }
 function renderPeriod() {
   const startDay=Number(periodStart.value), endDay=Number(periodEnd.value);
@@ -110,6 +205,7 @@ function renderPeriod() {
   set('switches',signed(result.switchDifference));
   set('market',signed(result.market));
   set('change',signed(result.change));
+  renderWaterfall(result,startDay,endDay);
   set('math',fmt(result.closing)+' closing − '+fmt(result.opening)+' opening = '+signed(result.change)+
     '. Cash and market breakdown: '+fmt(result.purchases)+' purchases − '+fmt(result.redemptions)+
     ' redemptions + ('+signed(result.switchDifference)+') switches + ('+signed(result.market)+') market movement.');
@@ -128,10 +224,12 @@ function draw(day) {
   canvas.height=Math.round(h*pixel);
   ctx.scale(pixel,pixel);
   const x=i=>axes.left+i*(w-axes.left-axes.right)/364;
-  const y=value=>h-axes.bottom-value*(h-axes.bottom-axes.top)/4200000;
+  const chartStep=1000000;
+  const ceiling=Math.ceil(Math.max(...history.map(pair=>pair[1].value))/chartStep)*chartStep;
+  const y=value=>h-axes.bottom-value*(h-axes.bottom-axes.top)/ceiling;
   ctx.font='12px system-ui';
   ctx.textBaseline='middle';
-  for (const tier of [0,1000000,2000000,3000000,4000000]) {
+  for (let tier=0;tier<=ceiling;tier+=chartStep) {
     ctx.strokeStyle='#e3e9e2';ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(x(0),y(tier));ctx.lineTo(x(364),y(tier));ctx.stroke();
     ctx.fillStyle='#4b6159';ctx.textAlign='right';ctx.fillText(tier===0?'₹0':'₹'+tier/100000+'k',x(0)-7,y(tier));
@@ -165,7 +263,7 @@ function draw(day) {
   });
 }
 function render() {
-  const day=Number(slider.value), [actual,alternate]=history[day], nav=navAt(day);
+  const day=Number(slider.value), [actual,alternate]=history[day];
   const holdings=alternate.value-actual.value, cash=actual.withdrawn-alternate.withdrawn;
   const text=(id,value)=>byId(id).textContent=value;
   text('date',dayLabel(day));
@@ -174,12 +272,15 @@ function render() {
   text('branch-value',fmt(alternate.value));
   text('holding-gap',fmt(holdings));
   text('net-gap',fmt(holdings-cash));
-  text('original-math',actual.units+' units × '+fmt(nav)+' NAV = '+fmt(actual.value)+'. Cash withdrawn by this date: '+fmt(actual.withdrawn)+'.');
-  text('branch-math',alternate.units+' units × '+fmt(nav)+' NAV = '+fmt(alternate.value)+'. Cash withdrawn in this branch: '+fmt(alternate.withdrawn)+'.');
-  text('holding-math',(alternate.units-actual.units)+' extra units × '+fmt(nav)+' NAV = '+fmt(holdings)+'.');
+  const describe=portfolio=>Object.values(funds).map(({name},index)=>
+    valuationLine(name,portfolio.positions[index],day)).join(' ');
+  text('original-math',describe(actual)+' Cash withdrawn: '+fmt(actual.withdrawn)+'.');
+  text('branch-math',describe(alternate)+' Cash withdrawn: '+fmt(alternate.withdrawn)+'.');
+  const extraUnits=alternate.positions[0].units-actual.positions[0].units;
+  text('holding-math',extraUnits+' extra Example Equity units × '+fmt(navAt('equity',day))+' NAV = '+fmt(holdings)+'.');
   text('net-math',fmt(holdings)+' extra holdings − '+fmt(cash)+' forgone redemption cash = '+fmt(holdings-cash)+'. Both paths contributed '+fmt(actual.contributions)+'.');
   const lastEvent=events.findLast(event=>event.day<=day);
-  text('event-detail','Latest transaction: '+dayLabel(lastEvent.day)+' · '+lastEvent.label+' at '+fmt(navAt(lastEvent.day))+' per unit.');
+  text('event-detail','Latest transaction: '+dayLabel(lastEvent.day)+' · '+lastEvent.label+'.');
   document.querySelectorAll('[data-branch]').forEach(el=>el.hidden=!branch.checked);
   byId('branch-key').hidden=!branch.checked;
   byId('events').querySelectorAll('button').forEach(button=>button.setAttribute('aria-current',String(Number(button.dataset.day)===day)));
@@ -193,7 +294,7 @@ function seek(day) {
   slider.value=Math.max(0,Math.min(364,day));
   render();
 }
-for (const event of events) {
+for (const event of events.filter(event=>event.type!=='Switch in')) {
   const button=document.createElement('button');
   button.type='button';button.dataset.day=event.day;
   button.textContent=dayLabel(event.day).replace(' 2025','')+' · '+event.label;
