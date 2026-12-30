@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Replay · Finance Local</title>
+<meta name="description" content="Replay a fictional mutual fund portfolio and see exactly what changes if you skip a redemption.">
+<style>
+:root{color-scheme:light;--paper:#f6f5ef;--ink:#18342d;--muted:#4b6159;--line:#d7e0d5;--green:#176b50;--teal:#006f74;--ochre:#95621a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:72rem;padding:1.1rem clamp(1rem,4vw,3rem) 4rem;margin:auto}a{color:var(--green);text-underline-offset:.22em}nav{display:flex;justify-content:space-between;gap:1rem}header{padding:2.75rem 0 1.4rem;max-width:49rem}h1{font:clamp(3rem,8vw,6.4rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.15em 0 .22em}h2,h3,p{margin:0 0 .6rem}header p,.hint{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,3vw,1.65rem);box-shadow:0 8px 24px #18342d08}.toolbar,.legend,.scrub{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:.55rem}.toolbar h2{margin:0;font-size:1.2rem}.legend{font-size:.9rem;color:var(--muted)}.key{display:inline-block;width:1.5rem;border-top:3px solid var(--green);vertical-align:middle;margin-right:.35rem}.key.branch{border-color:var(--teal);border-top-style:dashed}.key.contributions{border-color:var(--ochre);border-top-style:dotted}canvas{width:100%;height:clamp(230px,42vw,365px);display:block;cursor:crosshair;margin-top:.4rem}.scrub{display:grid;grid-template-columns:auto 1fr minmax(7rem,auto);margin:.6rem 0 .8rem}input[type=range]{width:100%;accent-color:var(--green);margin:0}.date{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}.events{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.9rem}button{font:inherit;color:inherit;background:#f4f8f2;border:1px solid var(--line);border-radius:.45rem;padding:.35rem .65rem;cursor:pointer}button:hover,button[aria-current=true]{border-color:var(--green);background:#e4f1e8}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}.switch{display:flex;align-items:center;gap:.45rem;font-weight:600}.switch input{accent-color:var(--teal);width:1.2rem;height:1.2rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:1rem 0}.metrics details{background:#f7faf6;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .85rem}.metrics details[open]{grid-row:span 2}.metrics summary{cursor:pointer}.amount{display:block;font:1.8rem Georgia,serif;margin-top:.2rem;font-variant-numeric:tabular-nums}.metrics p{margin:.65rem 0 0;font-size:.9rem}.math{font-variant-numeric:tabular-nums}.hint{font-size:.87rem}.footer{margin-top:1rem}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:520px){header{padding-top:2rem}.scrub{grid-template-columns:auto 1fr}.date{grid-column:2}.metrics{grid-template-columns:1fr 1fr}.amount{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Finance Local"><a href="./">← Finance Local</a><a href="demo.html">Statement demo</a></nav>
+<header><h1>Portfolio Replay</h1><p>What if you’d skipped a redemption? Scrub through a fictional fund’s history and see where the two paths diverge.</p></header>
+<section class="card" aria-labelledby="chart-heading">
+<div class="toolbar"><h2 id="chart-heading">Replay the year</h2><label class="switch"><input type="checkbox" id="branch" checked> Show skip-redemption branch</label></div>
+<div class="legend"><span><i class="key"></i>Original holdings</span><span id="branch-key"><i class="key branch"></i>Holdings if you skipped</span><span><i class="key contributions"></i>Cash contributed</span></div>
+<canvas id="chart" aria-hidden="true"></canvas>
+<div class="scrub"><button type="button" id="play">Play replay</button><label for="day" class="sr">Replay date</label><input id="day" type="range" min="0" max="364" value="364"><output id="date" class="date" for="day"></output></div>
+<div class="events" id="events" aria-label="Jump to transaction"></div>
+<p id="event-detail" class="hint"></p>
+<div class="metrics">
+<details><summary>Original holdings<span class="amount" id="original-value"></span></summary><p class="math" id="original-math"></p></details>
+<details data-branch><summary>If you skipped<span class="amount" id="branch-value"></span></summary><p class="math" id="branch-math"></p></details>
+<details data-branch><summary>Extra holdings value<span class="amount" id="holding-gap"></span></summary><p class="math" id="holding-math"></p></details>
+<details data-branch><summary>Difference after counting cash<span class="amount" id="net-gap"></span></summary><p class="math" id="net-math"></p></details>
+</div>
+<p class="hint">All dates, NAVs and transactions are fictional. The cash comparison assumes the original redemption proceeds were held as cash without interest. Taxes and fees are excluded.</p>
+</section>
+<noscript><p>Turn on JavaScript to scrub the timeline and inspect the figures.</p></noscript>
+</main>
+<script>
+'use strict';
+const events = [
+  {day:0,units:200,label:'Buy 200 units'},
+  {day:73,units:50,label:'Buy 50 units'},
+  {day:151,units:-25,label:'Redeem 25 units'}
+];
+const navAnchors = [[0,100],[34,106],[73,108],[106,116],[151,124],[190,118],[231,133],[276,128],[320,148],[364,159]];
+const dayMs = 86400000;
+const start = Date.UTC(2025,0,1);
+const usdless = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'});
+const dateFormat = new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const fmt = paise => usdless.format(paise/100);
+const dayLabel = day => dateFormat.format(start + day*dayMs);
+function navAt(day) {
+  const index = Math.max(1,navAnchors.findIndex(([anchor])=>anchor>=day));
+  const [left,low]=navAnchors[index-1], [right,high]=navAnchors[index];
+  return Math.round(100*(low+(high-low)*(day-left)/(right-left)));
+}
+function snapshot(day, skip) {
+  let units=0, contributions=0, withdrawn=0;
+  for (const event of events) {
+    if (event.day>day || (skip && event.units<0)) continue;
+    units+=event.units;
+    if (event.units>0) contributions+=event.units*navAt(event.day);
+    else withdrawn-=event.units*navAt(event.day);
+  }
+  return {units,contributions,withdrawn,value:units*navAt(day)};
+}
+const history = Array.from({length:365},(_,day)=>[snapshot(day,false),snapshot(day,true)]);
+const byId = id=>document.getElementById(id);
+const slider=byId('day'), branch=byId('branch'), canvas=byId('chart'), play=byId('play');
+const ctx=canvas.getContext('2d');
+const axes={left:58,right:13,top:14,bottom:30};
+let timer=null;
+function draw(day) {
+  const w=canvas.clientWidth,h=canvas.clientHeight,pixel=window.devicePixelRatio||1;
+  canvas.width=Math.round(w*pixel);
+  canvas.height=Math.round(h*pixel);
+  ctx.scale(pixel,pixel);
+  const x=i=>axes.left+i*(w-axes.left-axes.right)/364;
+  const y=value=>h-axes.bottom-value*(h-axes.bottom-axes.top)/4200000;
+  ctx.font='12px system-ui';
+  ctx.textBaseline='middle';
+  for (const tier of [0,1000000,2000000,3000000,4000000]) {
+    ctx.strokeStyle='#e3e9e2';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x(0),y(tier));ctx.lineTo(x(364),y(tier));ctx.stroke();
+    ctx.fillStyle='#4b6159';ctx.textAlign='right';ctx.fillText(tier===0?'₹0':'₹'+tier/100000+'k',x(0)-7,y(tier));
+  }
+  ctx.fillStyle='#4b6159';ctx.textAlign='center';
+  for (const [i,label] of [[0,'Jan'],[90,'Apr'],[181,'Jul'],[273,'Oct'],[364,'Dec']]) ctx.fillText(label,x(i),h-10);
+  function line(series,color,dash) {
+    ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.setLineDash(dash);ctx.beginPath();
+    for (let i=0;i<history.length;i++) {
+      const height=y(series(history[i]));
+      if (!i) ctx.moveTo(x(i),height);
+      else ctx.lineTo(x(i),height);
+    }
+    ctx.stroke();ctx.setLineDash([]);
+  }
+  line(pair=>pair[0].contributions,'#95621a',[2,5]);
+  line(pair=>pair[0].value,'#176b50',[]);
+  if (branch.checked) line(pair=>pair[1].value,'#006f74',[7,5]);
+  for (const event of events) {
+    ctx.fillStyle=event.units<0?'#95621a':'#176b50';
+    ctx.beginPath();ctx.arc(x(event.day),y(history[event.day][0].value),4,0,Math.PI*2);ctx.fill();
+  }
+  ctx.lineWidth=1.5;ctx.strokeStyle='#56756a';
+  ctx.beginPath();ctx.moveTo(x(day),axes.top);ctx.lineTo(x(day),h-axes.bottom);ctx.stroke();
+  [0,...(branch.checked?[1]:[])].forEach(i=>{
+    ctx.fillStyle=i?'#006f74':'#176b50';
+    ctx.beginPath();ctx.arc(x(day),y(history[day][i].value),5,0,Math.PI*2);ctx.fill();
+  });
+}
+function render() {
+  const day=Number(slider.value), [actual,alternate]=history[day], nav=navAt(day);
+  const holdings=alternate.value-actual.value, cash=actual.withdrawn-alternate.withdrawn;
+  const text=(id,value)=>byId(id).textContent=value;
+  text('date',dayLabel(day));
+  slider.setAttribute('aria-valuetext',dayLabel(day));
+  text('original-value',fmt(actual.value));
+  text('branch-value',fmt(alternate.value));
+  text('holding-gap',fmt(holdings));
+  text('net-gap',fmt(holdings-cash));
+  text('original-math',actual.units+' units × '+fmt(nav)+' NAV = '+fmt(actual.value)+'. Cash withdrawn by this date: '+fmt(actual.withdrawn)+'.');
+  text('branch-math',alternate.units+' units × '+fmt(nav)+' NAV = '+fmt(alternate.value)+'. Cash withdrawn in this branch: '+fmt(alternate.withdrawn)+'.');
+  text('holding-math',(alternate.units-actual.units)+' extra units × '+fmt(nav)+' NAV = '+fmt(holdings)+'.');
+  text('net-math',fmt(holdings)+' extra holdings − '+fmt(cash)+' forgone redemption cash = '+fmt(holdings-cash)+'. Both paths contributed '+fmt(actual.contributions)+'.');
+  const lastEvent=events.findLast(event=>event.day<=day);
+  text('event-detail','Latest transaction: '+dayLabel(lastEvent.day)+' · '+lastEvent.label+' at '+fmt(navAt(lastEvent.day))+' per unit.');
+  document.querySelectorAll('[data-branch]').forEach(el=>el.hidden=!branch.checked);
+  byId('branch-key').hidden=!branch.checked;
+  byId('events').querySelectorAll('button').forEach(button=>button.setAttribute('aria-current',String(Number(button.dataset.day)===day)));
+  draw(day);
+}
+function stop() {
+  clearInterval(timer);timer=null;play.textContent='Play replay';
+}
+function seek(day) {
+  stop();
+  slider.value=Math.max(0,Math.min(364,day));
+  render();
+}
+for (const event of events) {
+  const button=document.createElement('button');
+  button.type='button';button.dataset.day=event.day;
+  button.textContent=dayLabel(event.day).replace(' 2025','')+' · '+event.label;
+  button.onclick=()=>seek(event.day);
+  byId('events').append(button);
+}
+slider.oninput=()=>seek(Number(slider.value));
+branch.onchange=render;
+canvas.onclick=event=>{
+  const bounds=canvas.getBoundingClientRect();
+  seek(Math.round((event.clientX-bounds.left-axes.left)*364/(bounds.width-axes.left-axes.right)));
+};
+play.onclick=()=>{
+  if (timer!==null) return stop();
+  if (Number(slider.value)===364) slider.value=0;
+  play.textContent='Pause replay';
+  render();
+  timer=setInterval(()=>{
+    slider.value=Math.min(364,Number(slider.value)+1);
+    render();
+    if (Number(slider.value)===364) stop();
+  },42);
+};
+new ResizeObserver(()=>draw(Number(slider.value))).observe(canvas);
+render();
+</script>
+</body>
+</html>
