@@ -7,7 +7,7 @@
 <meta name="description" content="Replay a fictional mutual fund portfolio and see exactly what changes if you skip a redemption.">
 <style>
 :root{color-scheme:light;--paper:#f6f5ef;--ink:#18342d;--muted:#4b6159;--line:#d7e0d5;--green:#176b50;--teal:#006f74;--ochre:#95621a}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:72rem;padding:1.1rem clamp(1rem,4vw,3rem) 4rem;margin:auto}a{color:var(--green);text-underline-offset:.22em}nav{display:flex;justify-content:space-between;gap:1rem}header{padding:2.75rem 0 1.4rem;max-width:49rem}h1{font:clamp(3rem,8vw,6.4rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.15em 0 .22em}h2,h3,p{margin:0 0 .6rem}header p,.hint{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,3vw,1.65rem);box-shadow:0 8px 24px #18342d08}.toolbar,.legend,.scrub{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:.55rem}.toolbar h2{margin:0;font-size:1.2rem}.legend{font-size:.9rem;color:var(--muted)}.key{display:inline-block;width:1.5rem;border-top:3px solid var(--green);vertical-align:middle;margin-right:.35rem}.key.branch{border-color:var(--teal);border-top-style:dashed}.key.contributions{border-color:var(--ochre);border-top-style:dotted}canvas{width:100%;height:clamp(230px,42vw,365px);display:block;cursor:crosshair;margin-top:.4rem}.scrub{display:grid;grid-template-columns:auto 1fr minmax(7rem,auto);margin:.6rem 0 .8rem}input[type=range]{width:100%;accent-color:var(--green);margin:0}.date{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}.events{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.9rem}button{font:inherit;color:inherit;background:#f4f8f2;border:1px solid var(--line);border-radius:.45rem;padding:.35rem .65rem;cursor:pointer}button:hover,button[aria-current=true]{border-color:var(--green);background:#e4f1e8}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}.switch{display:flex;align-items:center;gap:.45rem;font-weight:600}.switch input{accent-color:var(--teal);width:1.2rem;height:1.2rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:1rem 0}.metrics details{background:#f7faf6;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .85rem}.metrics details[open]{grid-row:span 2}.metrics summary{cursor:pointer}.amount{display:block;font:1.8rem Georgia,serif;margin-top:.2rem;font-variant-numeric:tabular-nums}.metrics p{margin:.65rem 0 0;font-size:.9rem}.math{font-variant-numeric:tabular-nums}.hint{font-size:.87rem}.footer{margin-top:1rem}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:72rem;padding:1.1rem clamp(1rem,4vw,3rem) 4rem;margin:auto}a{color:var(--green);text-underline-offset:.22em}nav{display:flex;justify-content:space-between;gap:1rem}header{padding:2.75rem 0 1.4rem;max-width:49rem}h1{font:clamp(3rem,8vw,6.4rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.15em 0 .22em}h2,h3,p{margin:0 0 .6rem}header p,.hint{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.9rem,3vw,1.65rem);box-shadow:0 8px 24px #18342d08}.toolbar,.legend,.scrub{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:.55rem}.toolbar h2{margin:0;font-size:1.2rem}.legend{font-size:.9rem;color:var(--muted)}.key{display:inline-block;width:1.5rem;border-top:3px solid var(--green);vertical-align:middle;margin-right:.35rem}.key.branch{border-color:var(--teal);border-top-style:dashed}.key.contributions{border-color:var(--ochre);border-top-style:dotted}canvas{width:100%;height:clamp(230px,42vw,365px);display:block;cursor:crosshair;margin-top:.4rem}.scrub{display:grid;grid-template-columns:auto 1fr minmax(7rem,auto);margin:.6rem 0 .8rem}input[type=range]{width:100%;accent-color:var(--green);margin:0}.date{font-variant-numeric:tabular-nums;text-align:right;font-weight:650}.events{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.9rem}button{font:inherit;color:inherit;background:#f4f8f2;border:1px solid var(--line);border-radius:.45rem;padding:.35rem .65rem;cursor:pointer}button:hover,button[aria-current=true]{border-color:var(--green);background:#e4f1e8}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}.switch{display:flex;align-items:center;gap:.45rem;font-weight:600}.switch input{accent-color:var(--teal);width:1.2rem;height:1.2rem}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:1rem 0}.metrics details{background:#f7faf6;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .85rem}.metrics details[open]{grid-row:span 2}.metrics summary{cursor:pointer}.amount{display:block;font:1.8rem Georgia,serif;margin-top:.2rem;font-variant-numeric:tabular-nums}.metrics p{margin:.65rem 0 0;font-size:.9rem}.math{font-variant-numeric:tabular-nums}.hint{font-size:.87rem}.period{margin:1.25rem 0;border-top:1px solid var(--line);padding-top:1rem}.period-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem 1.25rem}.period-controls label{font-weight:600}.period-controls output{display:block;font-size:.88rem;color:var(--muted)}.period dl{display:grid;grid-template-columns:1fr auto;max-width:30rem;margin:.8rem 0;font-variant-numeric:tabular-nums}.period dt,.period dd{border-bottom:1px solid var(--line);padding:.3rem 0;margin:0}.period dd{text-align:right}.period dt:last-of-type,.period dd:last-of-type{font-weight:700}.period details{margin-top:.6rem}canvas{touch-action:pan-y}.footer{margin-top:1rem}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
 @media(max-width:520px){header{padding-top:2rem}.scrub{grid-template-columns:auto 1fr}.date{grid-column:2}.metrics{grid-template-columns:1fr 1fr}.amount{font-size:1.45rem}}
 </style>
 </head>
@@ -28,6 +28,22 @@
 <details data-branch><summary>Extra holdings value<span class="amount" id="holding-gap"></span></summary><p class="math" id="holding-math"></p></details>
 <details data-branch><summary>Difference after counting cash<span class="amount" id="net-gap"></span></summary><p class="math" id="net-math"></p></details>
 </div>
+<section class="period" aria-labelledby="period-heading">
+<h2 id="period-heading">Why did my portfolio change?</h2>
+<p class="hint">Drag across the chart, or set the start and end dates below. The breakdown starts after the opening date’s transactions and includes the closing date’s transactions.</p>
+<div class="period-controls">
+<label>Start date <input type="range" id="period-start" min="0" max="364" value="0"><output id="period-start-date" for="period-start"></output></label>
+<label>End date <input type="range" id="period-end" min="0" max="364" value="364"><output id="period-end-date" for="period-end"></output></label>
+</div>
+<dl>
+<dt>Purchases</dt><dd id="period-purchases"></dd>
+<dt>Redemptions</dt><dd id="period-redemptions"></dd>
+<dt>Net switch difference</dt><dd id="period-switches"></dd>
+<dt>Market movement</dt><dd id="period-market"></dd>
+<dt>Change in original holdings value</dt><dd id="period-change"></dd>
+</dl>
+<details><summary>See the arithmetic</summary><p class="math" id="period-math"></p><p id="period-switch-note" class="hint">This fictional replay has no switches. Matched internal switch legs cancel at portfolio level. Any difference between the legs belongs on the separate switch line.</p></details>
+</section>
 <p class="hint">All dates, NAVs and transactions are fictional. The cash comparison assumes the original redemption proceeds were held as cash without interest. Taxes and fees are excluded.</p>
 </section>
 <noscript><p>Turn on JavaScript to scrub the timeline and inspect the figures.</p></noscript>
@@ -39,6 +55,8 @@ const events = [
   {day:73,units:50,label:'Buy 50 units'},
   {day:151,units:-25,label:'Redeem 25 units'}
 ];
+// A multi-fund replay can supply paired gross switch values in paise.
+const switches = [];
 const navAnchors = [[0,100],[34,106],[73,108],[106,116],[151,124],[190,118],[231,133],[276,128],[320,148],[364,159]];
 const dayMs = 86400000;
 const start = Date.UTC(2025,0,1);
@@ -65,6 +83,43 @@ const history = Array.from({length:365},(_,day)=>[snapshot(day,false),snapshot(d
 const byId = id=>document.getElementById(id);
 const slider=byId('day'), branch=byId('branch'), canvas=byId('chart'), play=byId('play');
 const ctx=canvas.getContext('2d');
+const periodStart=byId('period-start'), periodEnd=byId('period-end');
+const signed = value => value > 0 ? '+'+fmt(value) : fmt(value);
+function periodBreakdown(startDay,endDay,switchRows=switches) {
+  const opening=history[startDay][0], closing=history[endDay][0];
+  const purchases=closing.contributions-opening.contributions;
+  const redemptions=closing.withdrawn-opening.withdrawn;
+  const switchDifference=switchRows
+    .filter(row=>row.day>startDay && row.day<=endDay)
+    .reduce((total,row)=>total+row.inPaise-row.outPaise,0);
+  const change=closing.value-opening.value;
+  return {opening:opening.value,closing:closing.value,purchases,redemptions,switchDifference,change,
+          market:change-purchases+redemptions-switchDifference};
+}
+function renderPeriod() {
+  const startDay=Number(periodStart.value), endDay=Number(periodEnd.value);
+  const result=periodBreakdown(startDay,endDay);
+  const set=(id,value)=>byId('period-'+id).textContent=value;
+  for (const [name,control,day] of [['start',periodStart,startDay],['end',periodEnd,endDay]]) {
+    const label=dayLabel(day);
+    set(name+'-date',label);
+    control.setAttribute('aria-valuetext',label);
+  }
+  set('purchases',signed(result.purchases));
+  set('redemptions',signed(-result.redemptions));
+  set('switches',signed(result.switchDifference));
+  set('market',signed(result.market));
+  set('change',signed(result.change));
+  set('math',fmt(result.closing)+' closing − '+fmt(result.opening)+' opening = '+signed(result.change)+
+    '. Cash and market breakdown: '+fmt(result.purchases)+' purchases − '+fmt(result.redemptions)+
+    ' redemptions + ('+signed(result.switchDifference)+') switches + ('+signed(result.market)+') market movement.');
+}
+function setPeriod(startDay,endDay) {
+  periodStart.value=startDay;
+  periodEnd.value=endDay;
+  renderPeriod();
+  draw(Number(slider.value));
+}
 const axes={left:58,right:13,top:14,bottom:30};
 let timer=null;
 function draw(day) {
@@ -81,6 +136,9 @@ function draw(day) {
     ctx.beginPath();ctx.moveTo(x(0),y(tier));ctx.lineTo(x(364),y(tier));ctx.stroke();
     ctx.fillStyle='#4b6159';ctx.textAlign='right';ctx.fillText(tier===0?'₹0':'₹'+tier/100000+'k',x(0)-7,y(tier));
   }
+  const startX=x(Number(periodStart.value)), endX=x(Number(periodEnd.value));
+  ctx.fillStyle='#cce5db70';
+  ctx.fillRect(startX,axes.top,endX-startX,h-axes.bottom-axes.top);
   ctx.fillStyle='#4b6159';ctx.textAlign='center';
   for (const [i,label] of [[0,'Jan'],[90,'Apr'],[181,'Jul'],[273,'Oct'],[364,'Dec']]) ctx.fillText(label,x(i),h-10);
   function line(series,color,dash) {
@@ -144,10 +202,34 @@ for (const event of events) {
 }
 slider.oninput=()=>seek(Number(slider.value));
 branch.onchange=render;
-canvas.onclick=event=>{
+function pointerDay(event) {
   const bounds=canvas.getBoundingClientRect();
-  seek(Math.round((event.clientX-bounds.left-axes.left)*364/(bounds.width-axes.left-axes.right)));
+  return Math.max(0,Math.min(364,Math.round((event.clientX-bounds.left-axes.left)*364/(bounds.width-axes.left-axes.right))));
+}
+let gesture=null;
+canvas.onpointerdown=event=>{
+  if (!event.isPrimary || event.button!==0) return;
+  canvas.setPointerCapture(event.pointerId);
+  gesture={day:pointerDay(event),x:event.clientX,dragging:false};
 };
+canvas.onpointermove=event=>{
+  if (!gesture || !event.isPrimary) return;
+  if (Math.abs(event.clientX-gesture.x)>5) gesture.dragging=true;
+  if (!gesture.dragging) return;
+  stop();
+  const end=pointerDay(event);
+  setPeriod(Math.min(gesture.day,end),Math.max(gesture.day,end));
+};
+canvas.onpointerup=event=>{
+  if (!gesture || !event.isPrimary) return;
+  const end=pointerDay(event);
+  if (gesture.dragging) setPeriod(Math.min(gesture.day,end),Math.max(gesture.day,end));
+  else seek(end);
+  gesture=null;
+};
+canvas.onpointercancel=()=>{gesture=null;};
+periodStart.oninput=()=>setPeriod(Number(periodStart.value),Math.max(Number(periodStart.value),Number(periodEnd.value)));
+periodEnd.oninput=()=>setPeriod(Math.min(Number(periodStart.value),Number(periodEnd.value)),Number(periodEnd.value));
 play.onclick=()=>{
   if (timer!==null) return stop();
   if (Number(slider.value)===364) slider.value=0;
@@ -160,6 +242,7 @@ play.onclick=()=>{
   },42);
 };
 new ResizeObserver(()=>draw(Number(slider.value))).observe(canvas);
+renderPeriod();
 render();
 </script>
 </body>
